@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OVERFLOW | Underwater Robotics</title>
+  <!-- Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap"
+    rel="stylesheet" />
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+
+<body>
+  <!-- Loading Screen -->
+  <div id="loader">
+    <div class="loader-content">
+      <div class="scanner"></div>
+      <p class="loader-text">INITIALIZING SYSTEMS...</p>
+      <div class="progress-bar">
+        <div class="progress-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3D Canvas Background -->
+  <canvas id="bg-canvas"></canvas>
+  <div class="overlay-texture"></div>
+
+  <!-- Header / Nav -->
+  <header id="main-header">
+    <nav class="container">
+      <!-- Modified: Added img tag and ensured flex alignment for logo content -->
+      <div class="logo">
+        <img src="src/logo2.png" alt="Overflow Logo" class="navbar-logo">
+        OVER<span>FLOW</span>
+      </div>
+
+      <div class="menu-toggle" id="mobile-menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#achievements">Our Success</a></li>
+        <li><a href="#rov">Our ROV</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#team">Team Members</a></li>
+        <li>
+          <a href="https://materovcompetition.org/" target="_blank" rel="noopener noreferrer">MATE ROV Competition</a>
+        </li>
+        <li><a href="Archives.html">Archives</a></li>
+        <li><a href="#join" class="btn-small">Join Us</a></li>
+      </ul>
+      <!-- THEME SWITCHER — insert after </ul>, before </nav> -->
+      <div class="theme-switcher" id="theme-switcher">
+        <button class="theme-palette-btn" id="theme-palette-btn" aria-label="Switch color theme" title="Color Theme">
+          <!-- Palette SVG icon -->
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c.83 0 1.5-.67
+        1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99
+        0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5
+        0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67
+        8 6.5 8 8 8.67 8 9.5 7.33 11 6.5 11zm3-4C8.67 7 8
+        6.33 8 5.5S8.67 4 9.5 4s1.5.67 1.5 1.5S10.33 7 9.5
+        7zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 4 14.5 4s1.5.67
+        1.5 1.5S15.33 7 14.5 7zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67
+        8 17.5 8s1.5.67 1.5 1.5S18.33 11 17.5 11z" />
+          </svg>
+        </button>
+
+        <div class="theme-dropdown" id="theme-dropdown">
+          <div class="theme-dropdown-label">Color Theme</div>
+
+          <div class="theme-option active" data-theme="theme-red">
+            <span class="theme-swatch swatch-red"></span>
+            Red
+          </div>
+          <div class="theme-option" data-theme="theme-blue">
+            <span class="theme-swatch swatch-blue"></span>
+            Blue
+          </div>
+          <div class="theme-option" data-theme="theme-green">
+            <span class="theme-swatch swatch-green"></span>
+            Green
+          </div>
+          <div class="theme-option" data-theme="theme-yellow">
+            <span class="theme-swatch swatch-yellow"></span>
+            Yellow
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero">
+      <div class="hero-content">
+        <div class="hud-line"></div>
+        <h2 class="subtitle">UNDERWATER ROBOTICS TEAM</h2>
+        <h1 class="glitch" data-text="OVERFLOW">OVERFLOW</h1>
+        <p class="tagline">"Control the Flow"</p>
+        <div class="hero-btns">
+          <a href="#about" class="btn-primary">Explore Our Mission</a>
+          <a href="#join" class="btn-secondary">Join The Team</a>
+        </div>
+      </div>
+
+      <!-- ROV Image Left Side -->
+      <div class="hero-rov">
+        <img src="src/rovv-removebg-preview.png" alt="ROV">
+      </div>
+
+      <!-- Sonar Radar Effect -->
+      <div class="sonar-container">
+        <div class="sonar-radar">
+          <div class="sonar-sweep"></div>
+          <div class="sonar-ring"></div>
+          <div class="sonar-ring"></div>
+          <div class="sonar-ring"></div>
+          <div class="sonar-point p1"></div>
+          <div class="sonar-point p2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="reveal">
+      <div class="container">
+        <div class="grid-2">
+          <div class="about-text">
+            <h3 class="section-title"><span>01.</span> Who We Are?</h3>
+            <p><strong>Overflow Robotics</strong>is a high-performance, student-led non-profit
+              engineering team based in Alexandria, Egypt. Founded in 2021 by five passionate young
+              innovators, the team has quickly risen to prominence in underwater exploration and
+              marine technology.
+            </p>
+            <br>
+            <h3 class="section-title"><span>02.</span> Our Mission?</h3>
+            <p>We aim to push the boundaries of student-led engineering by designing advanced
+              Remotely Operated Vehicles <strong>(ROVs)</strong>, inspiring the next generation of
+              engineers, and maintaining professional standards in design, electronics, and software.
+            </p>
+            <br>
+            <h3 class="section-title"><span>03.</span> Our Workflow</h3>
+            <p>Our professional-tier workflow includes: Conceptualization using trade-off matrices,
+              CAD modeling, simulation for hydrodynamics and structure, and rigorous field testing
+              in controlled and open water.
+            </p>
+            <blockquote class="quote">"In Search of Perfection"</blockquote>
+            <div class="stats-grid">
+              <div class="stat-item">
+                <span class="counter" data-target="30">0</span>+ Members
+              </div>
+              <div class="stat-item">
+                <span class="counter" data-target="4">0</span>+ Prototypes
+              </div>
+            </div>
+          </div>
+          <div class="image-placeholder main-img">
+            <img src="src/imag2.jpeg" alt="Team Lab" referrerpolicy="no-referrer" />
+            <div class="frame-corner tl"></div>
+            <div class="frame-corner br"></div>
+            <div class="img-overlay"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Achievements -->
+    <section id="achievements">
+      <div class="container">
+        <h3 class="section-title text-center">DOMINANCE</h3>
+        <div class="achievement-grid">
+          <div class="ach-card">
+            <div class="ach-icon"><i class="fas fa-trophy"></i></div>
+            <h4>3× Egypt Regionals</h4>
+            <p>1st Place Champions (2023, 2024, 2025)</p>
+            <div class="card-glow"></div>
+          </div>
+          <div class="ach-card">
+            <div class="ach-icon"><i class="fas fa-microchip"></i></div>
+            <h4>Innovation Award</h4>
+            <p>Best Control Systems Design</p>
+            <div class="card-glow"></div>
+          </div>
+          <div class="ach-card">
+            <div class="ach-icon"><i class="fas fa-anchor"></i></div>
+            <h4>Safety Excellence</h4>
+            <p>Top Rated Operational Protocols</p>
+            <div class="card-glow"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The ROV Section (Redesigned as System Diagnostic) -->
+    <section id="rov">
+      <div class="container">
+        <h3 class="section-title">SYSTEM DIAGNOSTICS</h3>
+        <div class="rov-showcase">
+          <div class="diagnostic-grid">
+            <div class="diag-panel">
+              <div class="panel-header">
+                <span class="status-indicator"></span>
+                <h5>CORE SYSTEMS</h5>
+              </div>
+              <div class="diag-item">
+                <div class="diag-label">THRUSTER ARRAY (8-AXIS)</div>
+                <div class="diag-bar">
+                  <div class="fill" style="width: 88%"></div>
+                </div>
+                <div class="diag-value">88% NOMINAL</div>
+              </div>
+              <div class="diag-item">
+                <div class="diag-label">12V SYSTEM</div>
+                <div class="diag-bar">
+                  <div class="fill" style="width: 94%"></div>
+                </div>
+                <div class="diag-value">94% STABLE</div>
+              </div>
+              <div class="diag-item">
+                <div class="diag-label">CPU LOAD (ONBOARD)</div>
+                <div class="diag-bar">
+                  <div class="fill" style="width: 42%"></div>
+                </div>
+                <div class="diag-value">42% LOAD</div>
+              </div>
+            </div>
+
+            <div class="diag-panel">
+              <div class="panel-header">
+                <span class="status-indicator"></span>
+                <h5>IMU TELEMETRY</h5>
+              </div>
+              <div class="diag-readout">
+                <div class="readout-box">
+                  <span class="label">PITCH</span>
+                  <span class="value" id="val-pitch">1.2°</span>
+                </div>
+                <div class="readout-box">
+                  <span class="label">ROLL</span>
+                  <span class="value" id="val-roll">-0.5°</span>
+                </div>
+                <div class="readout-box">
+                  <span class="label">YAW</span>
+                  <span class="value" id="val-yaw">184.2°</span>
+                </div>
+              </div>
+              <!-- ===== ADDED CODE ===== -->
+              <div class="diag-readout mt-20">
+                <div class="readout-box">
+                  <span class="label">ACCEL X</span>
+                  <span class="value" id="val-accel-x">0.14</span>
+                </div>
+                <div class="readout-box">
+                  <span class="label">ACCEL Y</span>
+                  <span class="value" id="val-accel-y">-0.22</span>
+                </div>
+                <div class="readout-box">
+                  <span class="label">ACCEL Z</span>
+                  <span class="value" id="val-accel-z">9.81</span>
+                </div>
+              </div>
+              <!-- ===== END ADDED CODE ===== -->
+              <div class="diag-readout mt-20">
+                <div class="readout-box">
+                  <span class="label">DEPTH</span>
+                  <span class="value">45.2m</span>
+                </div>
+                <div class="readout-box">
+                  <span class="label">TEMP</span>
+                  <span class="value">12.4°C</span>
+                </div>
+                <div class="readout-box">
+                  <span class="label">LEAK_DET</span>
+                  <span class="value text-green">SAFE</span>
+                </div>
+              </div>
+            </div>
+
+
+
+            <div class="rov-images">
+
+              <div class="rov-main-image">
+                <img src="src/rovv-removebg-preview.png" alt="ROV Front" />
+              </div>
+
+              <div class="rov-side-image">
+                <img src="src/rovpos-removebg-preview.png" alt="ROV Side" />
+              </div>
+
+            </div>
+            <div class="scanline-effect"></div>
+            <div class="hud-overlay">
+              <div class="hud-bracket tl"></div>
+              <div class="hud-bracket tr"></div>
+              <div class="hud-bracket bl"></div>
+              <div class="hud-bracket br"></div>
+              <div class="hud-crosshair"></div>
+              <div class="hud-data-tag">In search of the perfection</div>
+              <div class="hud-compass">
+                <div class="compass-line"></div>
+                <span class="n">N</span><span class="e">E</span><span class="s">S</span><span class="w">W</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+      <div class="container">
+        <h3 class="section-title text-center">VISUAL LOG</h3>
+        <div class="gallery-grid">
+          <div class="gallery-item">
+            <img src="src/Instagram_files/img1.jpg" alt="Gallery" referrerpolicy="no-referrer" />
+          </div>
+          <div class="gallery-item">
+            <img src="src/imag2.jpeg" alt="Gallery" referrerpolicy="no-referrer" />
+          </div>
+          <div class="gallery-item">
+            <img src="src/img3.jpeg" alt="Gallery" referrerpolicy="no-referrer" />
+          </div>
+          <div class="gallery-item">
+            <img src="src/img4.jpeg" alt="Gallery" referrerpolicy="no-referrer" />
+          </div>
+          <div class="gallery-item">
+            <img src="src/img5.jpeg" alt="Gallery" referrerpolicy="no-referrer" />
+          </div>
+          <div class="gallery-item">
+            <img src="src/img6.jpeg" alt="Gallery" referrerpolicy="no-referrer" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Timeline Section -->
+    <section id="timeline">
+      <div class="container">
+        <h3 class="section-title text-center">CHRONOLOGY</h3>
+        <div class="timeline-container">
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <span class="date">2022</span>
+              <h4>Genesis</h4>
+              <p>
+                Overflow founded in Alexandria with a vision for perfection.
+              </p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <span class="date">2023</span>
+              <h4>First Victory</h4>
+              <p>Secured 1st place in Egypt Regionals on debut year.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <span class="date">2024</span>
+              <h4>Expansion</h4>
+              <p>Team grew to 30+ members and advanced to new ROV designs.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <span class="date">2025</span>
+              <h4>Dominance</h4>
+              <p>
+                Consecutive 3rd regional title and international
+                qualification.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Members -->
+    <section id="team">
+      <div class="container">
+        <h3 class="section-title text-center">OPERATIVES</h3>
+        <div class="team-grid">
+          <div class="member-card">
+            <div class="member-img">
+              <img src="src/baraa.jpeg" alt="CEO" referrerpolicy="no-referrer" />
+            </div>
+            <div class="member-info">
+              <h4>Albaraa Gom3a</h4>
+              <p class="role">CEO & Lead Engineer</p>
+            </div>
+          </div>
+          <div class="member-card">
+            <div class="member-img">
+              <img src="src/ahmedamr.jpg" alt="CEO" referrerpolicy="no-referrer" />
+            </div>
+            <div class="member-info">
+              <h4>Ahmed Amr</h4>
+              <p class="role">Mechanical Lead Engineer</p>
+            </div>
+          </div>
+          <div class="member-card">
+            <div class="member-img">
+              <img src="src/seddik.jpg" alt="CEO" referrerpolicy="no-referrer" />
+            </div>
+            <div class="member-info">
+              <h4>Mohamed Seddik</h4>
+              <p class="role">Mechanical Lead Engineer</p>
+            </div>
+          </div>
+          <div class="member-card">
+            <div class="member-img">
+              <img src="src/ezz.jpg" alt="CEO" referrerpolicy="no-referrer" />
+            </div>
+            <div class="member-info">
+              <h4>Ezz El-Din</h4>
+              <p class="role">Mechanical Engineer</p>
+            </div>
+          </div>
+          <div class="member-card">
+            <div class="member-img">
+              <img src="src/yassin.jpg" alt="CEO" referrerpolicy="no-referrer" />
+            </div>
+            <div class="member-info">
+              <h4>Yassin Mohammed</h4>
+              <p class="role">Hardware Engineer</p>
+            </div>
+          </div>
+          <div class="member-card">
+            <div class="member-img">
+              <img src="src/youssef.jpg" alt="CEO" referrerpolicy="no-referrer" />
+            </div>
+            <div class="member-info">
+              <h4>Youssef Wael</h4>
+              <p class="role">Hardware Lead Engineer</p>
+            </div>
+          </div>
+          <div class="member-card">
+            <div class="member-img">
+              <img src="src/Instagram_files/shahin.jpg" alt="CEO" referrerpolicy="no-referrer" />
+            </div>
+            <div class="member-info">
+              <h4>Omar Shahin</h4>
+              <p class="role">CFO & Hardware Engineer</p>
+            </div>
+          </div>
+          <div class="member-card">
+            <div class="member-img">
+              <img src="src/eldoc.jpg" alt="Member" referrerpolicy="no-referrer" />
+            </div>
+            <div class="member-info">
+              <h4>Youssef Karim</h4>
+              <p class="role">CTO & Software Lead</p>
+            </div>
+          </div>
+          <div class="member-card">
+            <div class="member-img">
+              <img src="src/shady.jpg" alt="Member" referrerpolicy="no-referrer" />
+            </div>
+            <div class="member-info">
+              <h4>Shady</h4>
+              <p class="role">Flout Head</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sponsors Section -->
+    <section id="sponsors">
+      <div class="container">
+        <h3 class="section-title text-center">PARTNERS</h3>
+
+        <div class="sponsors-grid">
+
+          <a href="https://www.pcbway.com" target="_blank" class="sponsor-box">
+            <img src="src/way2.webp" alt="PCBWay">
+          </a>
+
+          <a href="https://materovcompetition.org" target="_blank" class="sponsor-box">
+            <img src="src/mate4.png" alt="MATE ROV Competition">
+          </a>
+
+          <a href="https://bluerobotics.com" target="_blank" class="sponsor-box">
+            <img src="src/Blue-Robitics-77.png" alt="Blue Robotics">
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Join Form -->
+    <section id="join">
+      <div class="container">
+        <div class="form-container">
+          <h3 class="section-title">ENLIST NOW</h3>
+          <form id="recruitment-form">
+            <div class="input-group">
+              <div class="field">
+                <input type="text" placeholder="Full Name" required />
+                <div class="line"></div>
+              </div>
+              <div class="field">
+                <input type="email" placeholder="Email Address" required />
+                <div class="line"></div>
+              </div>
+            </div>
+            <div class="field">
+              <select required>
+                <option value="" disabled selected>Field of Interest</option>
+                <option>Mechanical Engineering</option>
+                <option>Software Development</option>
+                <option>Electronics</option>
+                <option>Business & Marketing</option>
+              </select>
+              <div class="line"></div>
+            </div>
+            <div class="field">
+              <textarea placeholder="Your Message"></textarea>
+              <div class="line"></div>
+            </div>
+            <button type="submit" class="btn-primary">TRANSMIT DATA</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+            <img src="src/logo2.png" alt="Overflow Logo" class="navbar-logo">
+            OVER<span>FLOW</span>
+          </div>
+          <br>
+          <p class="f-quote">"In Search of Perfection"</p>
+        </div>
+        <div class="footer-info">
+          <h4>LOCATION</h4>
+          <p>Alexandria, Egypt</p>
+          <p>Sha2a</p>
+        </div>
+        <div class="footer-social">
+          <h4>CONNECT</h4>
+          <div class="social-links">
+            <a href="https://www.instagram.com/overflow_robotics?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+              title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.facebook.com/share/1AhpZhhesB/?mibextid=wwXIfr" title="Facebook"><i
+                class="fab fa-facebook"></i></a>
+            <a href="https://www.linkedin.com/company/overflow-robotics/" title="LinkedIn"><i
+                class="fab fa-linkedin"></i></a>
+            <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" title="TikTok"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="copy">
+          &copy; 2026 Team Overflow. All rights reserved. Made by Yassin Mohammed
+          <span class="status-dot"></span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="scripts/main.js"></script>
+</body>
+
+</html>
